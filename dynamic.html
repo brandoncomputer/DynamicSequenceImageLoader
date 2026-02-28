@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dynamic Image Sequence Viewer</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #111;
+        color: #eee;
+    }
+
+    #controls {
+        padding: 15px;
+        background: #222;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    #controls input {
+        padding: 6px 10px;
+        font-size: 14px;
+        width: 260px;
+    }
+
+    #controls button {
+        padding: 8px 14px;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    #viewer {
+        height: calc(100vh - 60px);
+        overflow-y: scroll;
+        padding: 20px;
+        box-sizing: border-box;
+    }
+
+    img.seq {
+        width: 100%;
+        max-width: 900px;
+        display: block;
+        margin: 0 auto 20px auto;
+        border-radius: 6px;
+        background: #222;
+    }
+</style>
+</head>
+
+<body>
+
+<div id="controls">
+    <input id="prefix" type="text" placeholder="Enter URL prefix (e.g., https://site/img_)" />
+    <input id="endnum" type="number" placeholder="End number" min="1" />
+    <button onclick="generateImages()">Load Images</button>
+</div>
+
+<div id="viewer"></div>
+
+<script>
+function generateImages() {
+    const viewer = document.getElementById("viewer");
+    viewer.innerHTML = ""; // clear previous images
+
+    const prefix = document.getElementById("prefix").value.trim();
+    const endNum = parseInt(document.getElementById("endnum").value, 10);
+    const suffix = ".jpg";
+
+    if (!prefix || !endNum || endNum < 1) {
+        alert("Please enter a valid prefix and end number.");
+        return;
+    }
+
+    for (let i = 1; i <= endNum; i++) {
+        // Pad only 1–9 → 01–09
+        const num = i < 10 ? "0" + i : i.toString();
+        const url = prefix + num + suffix;
+
+        const img = document.createElement("img");
+        img.src = url;
+        img.className = "seq";
+        img.loading = "lazy";
+
+        viewer.appendChild(img);
+    }
+}
+</script>
+
+</body>
+</html>
